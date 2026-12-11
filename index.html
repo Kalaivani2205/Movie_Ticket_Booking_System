@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Ticket Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>🎬 Movie Ticket Booking</h1>
+    <h2>Book Your Favourite Movie</h2>
+
+    <label>Select Movie:</label>
+    <select id="movie">
+        <option value="150">Leo - ₹150</option>
+        <option value="180">Jailer - ₹180</option>
+        <option value="200">Vikram - ₹200</option>
+    </select>
+
+    <br><br>
+
+    <label>Select Tickets:</label>
+    <input type="number" id="tickets" min="1" value="1">
+
+    <br><br>
+
+    <button onclick="bookTicket()">Book Now</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function bookTicket() {
+            let movie = document.getElementById("movie");
+            let tickets = document.getElementById("tickets").value;
+            let total = movie.value * tickets;
+
+            document.getElementById("result").innerHTML =
+                "Booking Confirmed! Total Amount: ₹" + total;
+        }
+    </script>
+
+</body>
+</html>
